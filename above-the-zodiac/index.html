@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Above the Zodiac by Rabbi Matityahu Glazerson | Find Your Hebrew Sign</title>
+<link rel="canonical" href="https://mglazerson.com/above-the-zodiac/">
+<meta property="og:title" content="Don't relate to your sign? You might have another one."><meta property="og:description" content="Put in your birthday and see your sign by the Hebrew moon calendar."><meta property="og:image" content="https://mglazerson.com/above-the-zodiac/img/cover.jpg">
+<meta name="description" content="Don't relate to your sign? See the sign you were born under by the Hebrew moon calendar, then read what Kabbalah says about it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/wheel.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Frank+Ruhl+Libre:wght@500;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light;--red:#a62433;--deep:#7d1623;--ink:#141112;--paper:#fff;--soft:#f3eeee;--mute:#5d5355}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.55 "Alegreya Sans",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:24px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.in{max-width:1180px;margin:auto;padding:0 22px}
+section{padding:84px 0}
+.red{background:var(--red);color:#fff}.black{background:var(--ink);color:#fff}.soft{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:3px;background:var(--ink);color:#fff;font:700 19px/1.2 "Alegreya Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:#3a3033}.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#f4d9dc}.btn.r{background:var(--red)}.btn.r:hover{background:var(--deep)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.small{font-size:16px;line-height:1.45}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:0 0 72px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-weight:700}
+.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.top nav{display:flex;gap:26px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:34px}
+.hero .copy{position:relative;z-index:1}
+.hero p.lead{font-size:22px;line-height:1.45;margin:22px 0 28px;max-width:33em}
+.wheel{position:relative;width:128%;max-width:none;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+form{background:var(--ink);padding:24px;border-radius:4px;max-width:560px}
+form .row{display:grid;grid-template-columns:1.5fr .9fr 1.1fr;gap:10px}
+label{font-weight:700;font-size:16px;display:block}
+select{width:100%;height:52px;margin-top:5px;padding:0 10px;border:0;border-radius:3px;background:#fff;color:var(--ink);font:500 18px "Alegreya Sans",sans-serif}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;margin:10px 0;font-weight:400;font-size:17px}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none}
+form .btn{width:100%}
+.hero .small{margin:14px 0 0;opacity:.95}
+
+/* result */
+#sign{scroll-margin-top:0}
+.pick{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:34px 0 40px}
+.pick button{background:none;border:0;border-bottom:4px solid transparent;padding:8px 2px 8px;font:500 15px "Alegreya Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.pick button:hover{background:var(--soft)}
+.pick button[aria-pressed=true]{border-color:var(--red);font-weight:700;color:var(--red)}
+.glyph{display:block;background:currentColor;aspect-ratio:1;-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
+.pick .glyph{width:52px;max-width:100%;margin:0 auto 6px}
+#out{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;border-radius:4px;overflow:hidden}
+.face{background:var(--red);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.face .glyph{width:min(100%,270px);margin:auto}
+.heb{display:flex;align-items:center;gap:18px}.heb b{font:700 92px/.9 "Frank Ruhl Libre",serif}.heb span{line-height:1.3}
+.body{background:var(--soft);padding:38px}
+.body h3{font-size:clamp(28px,3vw,38px);margin-bottom:10px}
+.body h4{margin:20px 0 2px;font-size:19px}.body p{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 4px;padding:0;list-style:none}
+.facts b{font-weight:700}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
+.act a:not(.btn){font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+#why{margin-bottom:14px}
+
+/* posts */
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:44px 60px;margin:44px 0 30px}
+.posts blockquote{margin:0;font:400 clamp(23px,2.5vw,31px)/1.25 "Young Serif",Georgia,serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.two h2{margin-bottom:22px}
+.pull{font:400 clamp(30px,4.2vw,52px)/1.12 "Young Serif",Georgia,serif;margin:0}
+
+/* contents */
+.list{columns:2;column-gap:60px;padding:0;margin:40px 0 0;list-style:none}
+.list li{break-inside:avoid;padding:0 0 22px 30px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--red)}
+.list i{font-style:normal;color:var(--mute);white-space:nowrap}
+#look{margin-top:44px;scroll-margin-top:24px}
+.pages{display:flex;justify-content:center;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -22px 0;padding:6px 22px 30px}
+.pages button{flex:0 0 min(78vw,430px);padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:center;font:500 17px "Alegreya Sans",sans-serif;color:var(--ink);text-align:left}
+.pages img{width:100%;background:#fff;box-shadow:0 6px 22px #0004;margin-bottom:12px}
+dialog{width:min(96vw,820px);max-width:none;max-height:94vh;padding:0;border:0;border-radius:4px;overflow:auto}dialog::backdrop{background:#000c}
+dialog img{width:100%}dialog .btn{position:sticky;top:10px;margin:10px;float:right;min-height:46px}
+
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:34px}.fit ul{margin:12px 0 0;padding-left:22px}.fit li{margin-bottom:9px}
+.auth{display:grid;grid-template-columns:300px minmax(0,1fr);gap:54px;align-items:start}
+.auth img{width:300px;border-radius:3px}
+.books{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:30px}
+.books a{text-decoration:none;font-size:17px;line-height:1.25;font-weight:500}.books a:hover{text-decoration:underline}
+.books img{width:100%;aspect-ratio:2/3;object-fit:cover;margin-bottom:10px;border:1px solid #0002}
+
+/* offer */
+.buy{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:stretch;margin-top:40px}
+.buy>img{width:100%;align-self:center;box-shadow:0 14px 40px #0007}
+.card{background:#fff;color:var(--ink);padding:32px;border-radius:4px;display:flex;flex-direction:column}
+.price{font:400 58px/1 "Young Serif",serif;margin:16px 0 14px}
+.card ul{padding-left:20px;margin:0 0 26px}.card li{margin-bottom:7px}.card .btn{margin-top:auto}
+.note{margin:12px 0 0;font-size:16px;color:var(--deep);font-weight:700}
+details{border-top:1px solid #0003;padding:6px 0}details:last-of-type{border-bottom:1px solid #0003}
+summary{cursor:pointer;font-weight:700;font-size:21px;padding:14px 0;min-height:44px}
+footer{padding:40px 0 110px}footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.stick{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);padding:10px 16px;display:none}
+.stick .btn{width:100%}
+
+@media(max-width:860px){
+ .pages{justify-content:flex-start}
+ body{font-size:18px}section{padding:60px 0}
+ .top nav a:not(:last-child){display:none}
+ .hero .grid,.two,.fit,.auth,#out,.posts{grid-template-columns:minmax(0,1fr);gap:32px}
+ #out{gap:0}.hero .grid{padding-top:10px}.hero{padding-bottom:0}.hero p.lead{font-size:20px;margin:16px 0 22px}
+ .wheel{width:120%;margin:0 -10% -52%}
+ .pick{grid-template-columns:repeat(4,1fr)}.list{columns:1}
+ .face{padding:26px}.face .glyph{width:170px}.body{padding:26px 22px}
+ .books{grid-template-columns:repeat(3,1fr)}.buy{grid-template-columns:minmax(0,1fr)}.buy>img{width:200px;margin:auto}
+ .auth img{width:210px}form{padding:18px}.stick.on{display:block}
+}
+@media(prefers-reduced-motion:reduce){.wheel{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero red">
+ <div class="in top" style="padding-inline:22px"><a href="../">Rabbi Glazerson</a><nav><a href="#sign">The 12 signs</a><a href="#look">Look inside</a><a href="#author">The author</a><a href="#buy">Get the book</a></nav></div>
+ <div class="in grid">
+  <div class="copy">
+   <h1>Don't relate to your sign? You might have another one.</h1>
+   <p class="lead">Jewish astrology goes by the moon, not the calendar on your wall. So the sign you were born under there can be different from the one you grew up with. Put in your birthday and see.</p>
+   <form id="f">
+    <div class="row">
+     <label for="m">Month<select id="m"></select></label>
+     <label for="d">Day<select id="d"></select></label>
+     <label for="y">Year<select id="y"></select></label>
+    </div>
+    <label class="check" for="s"><input type="checkbox" id="s">I was born after sunset</label>
+    <button class="btn w">Show my sign</button>
+   </form>
+   <p class="small">For about 1 in 4 birthdays, the two calendars give a different sign.</p>
+  </div>
+  <div><img class="wheel" src="img/wheel.webp" width="760" height="760" alt="Engraved zodiac wheel from the cover of the book"></div>
+ </div>
+</header>
+
+<section id="sign"><div class="in">
+ <h2 id="rt">Every sign has a Hebrew letter behind it</h2>
+ <p id="why" style="margin-top:16px" aria-live="polite">Pick any sign to see its letter, its gift and its shadow side, as Rabbi Matityahu Glazerson lays them out in <em>Above the Zodiac</em>.</p>
+ <div class="pick" id="pick"></div>
+ <div id="out"></div>
+ <div id="look"></div>
+</div></section>
+
+<section class="black"><div class="in">
+ <h2>You're not the only one who's tired of the stereotypes</h2>
+ <div class="posts">
+  <blockquote>"Does anyone else not relate to their sign at all?"</blockquote>
+  <blockquote>"Pop astrology in general is just people misunderstanding astrology."</blockquote>
+  <blockquote>"How do I stop hating my chart and feeling like no matter what I do I'll never escape it?"</blockquote>
+  <blockquote>"We just get called 'indecisive' because we 'balance options on the scales' lol"</blockquote>
+ </div>
+ <p class="small">Real posts from astrology forums on Reddit. They're about astrology in general, not this book.</p>
+ <p style="font-size:22px;margin-top:30px">Virgos get "neat freak." Capricorns get "workaholic." Scorpios get "toxic." You know there's more to it than that. There is, and it was written down in Hebrew a very long time ago.</p>
+</div></section>
+
+<section class="red"><div class="in two">
+ <p class="pull">"Release yourself from the influence of your stars."</p>
+ <div>
+  <h2>Are you stuck with your chart?</h2>
+  <p>There's an old story in the Talmud, and the book tells it on page 12. Abraham reads his own stars. They say he will have only one child. He takes it to G-d, and that line is the answer he gets. Then he has another son.</p>
+  <p>That's where the title comes from. The old rabbis in this book took the stars seriously. They believed your sign gives you a real pull in one direction. They also believed you can rise above it, through prayer, good deeds and the choices you make.</p>
+  <p>So each sign comes with both halves: what you were handed, and what you can do with it.</p>
+ </div>
+</div></section>
+
+<section id="inside" class="soft"><div class="in">
+ <h2>What you'll find inside</h2>
+ <p style="margin-top:16px">Twelve chapters, one for each sign. The page numbers are here so you can go straight to yours.</p>
+ <ul class="list" id="list"></ul>
+</div></section>
+
+<section><div class="in">
+ <h2>Is this book for you?</h2>
+ <div class="fit">
+  <div><h3>You'll like it if</h3><ul>
+   <li>You're past sun sign memes and want the deeper layer</li>
+   <li>You've read about Kabbalah or Hebrew letters and want to see how they tie to the zodiac</li>
+   <li>You never felt like your sign, or you're sick of the bad rap it gets</li>
+   <li>You want to know what to do with a hard placement, not just hear that it's hard</li></ul></div>
+  <div><h3>Skip it if</h3><ul>
+   <li>You want a daily horoscope or a prediction. The author says on page 7 that turning astrology into fortune telling misses the point</li>
+   <li>You want help with houses, aspects or compatibility. It covers signs, months, planets and elements</li>
+   <li>You don't want religion in it. A rabbi wrote this for Jewish readers first, and Torah is on nearly every page</li></ul></div>
+ </div>
+</div></section>
+
+<section id="author" class="soft"><div class="in">
+ <div class="auth">
+  <img src="img/author.jpg" width="600" height="600" loading="lazy" alt="Rabbi Matityahu Glazerson">
+  <div>
+   <h2>Rabbi Matityahu Glazerson</h2>
+   <p style="margin-top:18px">He was born in Israel and trained in yeshiva. In 1964 he moved to Johannesburg, where he founded and led a yeshiva. He came back to Israel in 1980 and kept writing. He has more than 30 books on Kabbalah, Hebrew letters and Torah codes.</p>
+   <p>He still teaches on YouTube, and his channel has a talk on every one of the twelve signs. Watch yours before you buy. It's free.</p>
+   <div class="act" style="margin-top:20px"><a class="btn r" href="https://www.youtube.com/@MatityahuGlazerson/videos" target="_blank" rel="noopener">Watch him on YouTube</a><a href="../">More about him</a></div>
+  </div>
+ </div>
+ <h3 style="margin-top:64px">More of his books</h3>
+ <div class="books" id="books"></div>
+</div></section>
+
+<section id="buy" class="red"><div class="in">
+ <h2>Read the chapter on your sign tonight</h2>
+ <p style="margin-top:16px;font-size:21px">Then read the one for the person you can't figure out.</p>
+ <div class="buy">
+  <img src="img/cover.jpg" width="640" height="960" loading="lazy" alt="Above the Zodiac book cover">
+  <div class="card"><h3>PDF</h3><div class="price" data-p="pdf"></div><ul><li>The whole book, 224 pages</li><li>Read it on your phone, tablet or computer</li><li>No waiting for the mail</li></ul><a class="btn r" data-buy="pdf" href="#buy">Get the PDF</a></div>
+  <div class="card"><h3>Hardcover</h3><div class="price" data-p="hardcover"></div><ul><li>The full book, printed and bound</li><li>Mark up your chapter and keep it on the shelf</li><li>A good gift for the friend who asks everyone's sign</li></ul><a class="btn" data-buy="hardcover" href="#buy">Get the hardcover</a></div>
+ </div>
+</div></section>
+
+<section><div class="in" style="max-width:860px">
+ <h2 style="margin-bottom:28px">Questions</h2>
+ <details><summary>Do I have to be Jewish to read it?</summary><p>No. But it's a Jewish book, written from inside the tradition. It quotes the Torah, Talmud and Zohar all the way through, and it speaks to Jewish readers about Jewish life. If you're curious about that world, you'll get a lot from it.</p></details>
+ <details><summary>Do I need to know Hebrew?</summary><p>No, it's in English. When a Hebrew word matters, the book spells it out in English letters and tells you what it means.</p></details>
+ <details><summary>Why is my sign different here?</summary><p>The horoscope signs follow the sun, so the dates barely move. The book follows Hebrew months, which start with the new moon and shift every year. If you were born near the edge of a sign, or in a year when the months ran early or late, you can land one sign over. The Hebrew day also starts at sunset, which is why we ask.</p></details>
+ <details><summary>Does it tell my future?</summary><p>No. It's about what your sign means and what to do with it.</p></details>
+ <details><summary>Is it an easy read?</summary><p>It's a real study book, not a coffee table one. Most people will want to start with their own chapter and go from there.</p></details>
+</div></section>
+
+<footer class="black"><div class="in"><span>Above the Zodiac by Rabbi Matityahu Glazerson. Copyright 2007.</span><span><a href="https://www.youtube.com/@MatityahuGlazerson/videos" target="_blank" rel="noopener">YouTube</a> &nbsp; <a href="../">Rabbi Glazerson's website</a></span></div></footer>
+<div class="stick" id="stick"><a class="btn r" href="#buy">Get the book</a></div>
+
+<dialog id="zoom" aria-label="Book page"><button type="button" class="btn r" id="shut">Close</button><img id="big" alt=""></dialog>
+
+<script>
+{
+/* ====== EDIT HERE: prices and checkout links ====== */
+const SHOP={pdf:{price:'$17',link:''},hardcover:{price:'$39',link:''}};
+
+/* name, hebrew month, letter, letter name, sense, planet, element, tribe, chapter page, gift, shadow, hidden in the Hebrew, YouTube id */
+const S=[
+['Aries','Nissan','ה','hei','speech','Mars','Fire','Yehudah',33,'A born leader, with a natural pull toward kindness and generosity. (p. 34, 38)','Self-importance. Leading can slide into bossing. (p. 34)','Take the word the Torah uses for this month, "lachem," and move the letters around. You get "melech," king. The book says a king\'s power rests on being humble. (p. 40)','MZOCv7AGZsg'],
+['Taurus','Iyar','ו','vav','thought','Venus','Earth','Yissachar',47,'Deep feeling and deep thought. The bull goes its own way, and this is the month for working on yourself. (p. 35, 51)','Stubbornness. The book calls it "self-willed." (p. 59)','Iyar is tied to "or," the Hebrew word for light. The Bible calls it the month of brightness. (p. 47)','aS9fh7GrA4c'],
+['Gemini','Sivan','ז','zayin','movement','Mercury','Air','Zevulun',65,'Quick, smart and good with words. Part introvert, part extrovert. (p. 68, 73)','Moody and hard to pin down. The same trait, worked on, turns into a flexible mind. (p. 70, 71)','The letter zayin is also a word for tools and weapons, and it\'s related to the word for food. (p. 66)','QTojhRG0Pzc'],
+['Cancer','Tamuz','ח','chet','sight','Moon','Water','Reuven',77,'You take in everything around you, and you notice what other people need. (p. 193, 194)','Worry, fear and wanting to escape. (p. 193)','The letter chet starts the word for sin. It also starts the word for cleansing. Same letter, two roads. (p. 80)','cgjqveFjLYQ'],
+['Leo','Av','ט','tet','hearing','Sun','Fire','Shimon',87,'The sign the book links with powerful world leaders. (p. 93)','Believing whatever you hear, and letting it go to your head. (p. 90)','Tet is the first letter of "tov," good. The Talmud says seeing it in a dream is a good omen. (p. 91)','Px6VikDDkjo'],
+['Virgo','Elul','י','yud','action','Mercury','Earth','Gad',99,'You see the details everyone else misses, and you\'re always looking inward. (p. 101)','Perfectionism, worry and not trusting yourself. (p. 101)','Add up the letters of Elul and you get the same number as "binah," understanding. (p. 100)','IRY1flU0rHw'],
+['Libra','Tishrei','ל','lamed','union','Venus','Air','Efraim',109,'Blessed in close relationships, and interested in just about everything. (p. 112)','Trouble deciding. The book says it comes from having so many interests. (p. 112)','Lamed is the tallest Hebrew letter, and the book says it\'s shaped like balanced scales. (p. 109)','07L6Rwlu90I'],
+['Scorpio','Cheshvan','נ','nun','smell','Mars','Water','Menashe',119,'Feeling so strong it goes straight to the deepest part of things. (p. 123)','That same intensity can take you very low if you let it. (p. 123)','The letters of "akrav," scorpion, can be read as "the essential house." They can also be read as "destroys the house." (p. 120)','jSx8Upvw6F0'],
+['Sagittarius','Kislev','ס','samech','sleep','Jupiter','Fire','Binyamin',129,'Confident, hopeful and always pressing ahead. The book also gives you natural psychic ability. (p. 131, 141)','Irritability, and a taste for adventure that can land you in danger. (p. 143)','Samech is a closed circle. It stands for protection, and the word means support. (p. 130)','BbrNRMNLuHg'],
+['Capricorn','Tevet','ע','ayin','anger','Saturn','Earth','Dan',161,'Deep understanding, and the patience to sit and think. (p. 163)','Loneliness, never feeling satisfied, and chasing money to fix it. (p. 164, 172)','Saturn in Hebrew is "Shabtai." It shares a root with Shabbat, the day of rest. (p. 163)','T8ycjFbiofY'],
+['Aquarius','Shevat','צ','tzadi','eating','Saturn','Air','Asher',177,'Original, with curiosity that "knows no bounds." Galileo and Copernicus are the book\'s examples. (p. 184)','A hunger that never feels full. This month\'s work is learning what enough is. (p. 178)','The letters of "d\'li," the water pitcher, also spell "yeled," child. The book ties that to creativity. (p. 186)','_TMQgH3j4wc'],
+['Pisces','Adar','ק','kuf','laughter','Jupiter','Water','Naftali',199,'You can get along with all kinds of people, and you\'d make a superb actor. (p. 201)','Copying others until you lose yourself. (p. 201)','Kuf sounds like "kof," monkey. It can mean aping other people, or modeling yourself on something holy. (p. 200)','97Cnw3FZ4nQ']];
+const PV=[[33,38],[47,51],[65,73],[77,80],[87,91],[99,101],[109,112],[119,123],[129,131],[161,164],[177,184],[199,201]];
+const $=i=>document.getElementById(i),an=n=>(/^[AEIOU]/.test(n)?'an ':'a ')+n;
+const glyph=n=>`<span class="glyph" style="--g:url(img/${n}.png)"></span>`;
+const MON='January February March April May June July August September October November December'.split(' ');
+const opt=(a,p)=>`<option value="">${p}</option>`+a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+$('m').innerHTML=opt(MON.map((t,i)=>[i+1,t]),'Month');
+$('d').innerHTML=opt(seq(31,i=>[i+1,i+1]),'Day');
+const now=new Date(),Y=now.getFullYear();
+$('y').innerHTML=opt(seq(105,i=>[Y-i,Y-i]),'Year');
+['m','d','y'].forEach(i=>$(i).required=true);
+
+const HM={Nisan:0,Iyar:1,Sivan:2,Tamuz:3,Av:4,Elul:5,Tishri:6,Heshvan:7,Kislev:8,Tevet:9,Shevat:10,Adar:11,'Adar I':11,'Adar II':11};
+const fmt=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const heb=t=>{const o={};fmt.formatToParts(new Date(t)).forEach(p=>o[p.type]=p.value);return{i:HM[o.month],day:o.day,m:o.month,y:o.year}};
+const CUT=[[120,9],[219,10],[321,11],[420,0],[521,1],[621,2],[723,3],[823,4],[923,5],[1023,6],[1122,7],[1222,8],[1300,9]];
+const sun=(m,d)=>CUT.find(c=>m*100+d<c[0])[1];
+
+const show=i=>{
+ const [n,mo,L,ln,sense,pl,el,tr,pg,gift,shadow,hid,vid]=S[i];
+ document.querySelectorAll('#pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('look').innerHTML=`<h3>Look inside the ${n} chapter</h3><div class="pages">${PV[i].map((p,k)=>`<button type="button" data-t="${n} chapter, page ${p}"><img src="img/page${String(p).padStart(3,'0')}.webp" width="780" height="1310" loading="lazy" alt="">Page ${p}${k?'':', where the chapter opens'}. Tap to enlarge</button>`).join('')}</div>`;
+ $('out').innerHTML=`<div class="face">${glyph(n.toLowerCase())}<div class="heb"><b lang="he">${L}</b><span>The letter ${ln}<br>The month of ${mo}</span></div></div>
+ <div class="body"><h3>${n}</h3>
+ <ul class="facts"><li>Planet: <b>${pl}</b></li><li>Element: <b>${el}</b></li><li>Tribe: <b>${tr}</b></li><li>Sense: <b>${sense}</b></li></ul>
+ <h4>Your gift</h4><p>${gift}</p><h4>Your shadow side</h4><p>${shadow}</p><h4>Hidden in the Hebrew</h4><p>${hid}</p>
+ <div class="act"><a class="btn r" href="#buy">Read the full ${n} chapter</a><a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Watch his ${n} talk</a></div>
+ <p class="small" style="margin-top:12px">The ${n} chapter starts on page ${pg}.</p></div>`;
+};
+$('pick').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${glyph(s[0].toLowerCase())}${s[0]}</button>`).join('');
+$('look').onclick=e=>{const b=e.target.closest('button');if(b){$('big').src=b.firstChild.src;$('big').alt=b.dataset.t;$('zoom').showModal();$('zoom').scrollTop=0}};
+$('shut').onclick=()=>$('zoom').close();
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+show(heb(Date.UTC(Y,now.getMonth(),now.getDate())).i??0);
+
+$('f').onsubmit=e=>{
+ e.preventDefault();
+ const m=+$('m').value,d=+$('d').value,y=+$('y').value,t=Date.UTC(y,m-1,d);
+ if(new Date(t).getUTCMonth()!==m-1){$('d').setCustomValidity(MON[m-1]+' '+y+" doesn't have a day "+d+'.');$('d').reportValidity();return}
+ const h=heb(t+($('s').checked?864e5:0)),a=sun(m,d),A=S[a][0],B=S[h.i][0];
+ const date=`You were born on ${h.day} ${h.m.replace('Tishri','Tishrei').replace('Heshvan','Cheshvan').replace('Nisan','Nissan')} ${h.y} in the Hebrew calendar.`;
+ $('rt').textContent=a===h.i?`You're ${an(A)} both ways`:`You grew up ${an(A)}. By the moon, you're ${an(B)}.`;
+ $('why').textContent=date+(a===h.i?` Both calendars agree. So if ${A} never felt right, it may be the stereotype that's wrong, not you. Here's what the book says about it.`:` That month belongs to ${B}. Read this and see if it sounds more like you.`);
+ show(h.i);$('sign').scrollIntoView();
+};
+$('d').onchange=$('m').onchange=$('y').onchange=()=>$('d').setCustomValidity('');
+
+$('list').innerHTML=[
+['Why sister signs come in pairs. Each month is matched with the one six months away, and each one completes the other.','71'],
+['The older idea behind cardinal, fixed and mutable. Here they\'re called function, stabilization and change.','69'],
+['A one-page table that ties all 12 signs to their planet, element and tribe of Israel.','27'],
+['What the 12 signs say in order, from Aries to Pisces, as the story of a single life.','15'],
+['The three planets the old sources treat as harsh, and the practice they set against each one.','18'],
+['Which planet rules each hour of the day.','28'],
+['Why Scorpio\'s Hebrew name can mean building a house or tearing one down.','120'],
+['What a Virgo can do with all that overthinking.','101'],
+['Why the two Pisces fish face away from each other.','205'],
+['What Gemini and Pisces have in common.','73']
+].map(([t,p])=>`<li>${t} <i>Page ${p}</i></li>`).join('');
+
+$('books').innerHTML=['Letters of Fire','Building Blocks of the Soul','Music and Kabbalah','Hebrew Source of Languages','Bible Codes and Kabbalah','The Mystical Glory of Sabbath'].map((t,i)=>`<a href="https://www.amazon.com/s?k=${encodeURIComponent(t+' Matityahu Glazerson')}" target="_blank" rel="noopener"><img src="img/book${i}.jpg" loading="lazy" alt="">${t}</a>`).join('');
+
+document.querySelectorAll('[data-p]').forEach(e=>e.textContent=SHOP[e.dataset.p].price);
+document.querySelectorAll('[data-buy]').forEach(b=>{const l=SHOP[b.dataset.buy].link;if(l)b.href=l;else b.onclick=e=>{e.preventDefault();if(!b.nextElementSibling)b.insertAdjacentHTML('afterend','<p class="note" role="status">Checkout isn\'t open yet. Please check back soon.</p>')}});
+const seen={};const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id||'hero']=e.isIntersecting);$('stick').classList.toggle('on',!seen.hero&&!seen.buy)});
+io.observe(document.querySelector('.hero'));io.observe($('buy'));
+}
+</script>
+</body></html>
