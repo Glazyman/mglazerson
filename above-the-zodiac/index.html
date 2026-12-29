@@ -323,7 +323,7 @@ $('list').innerHTML=[
 $('books').innerHTML=['Letters of Fire','Building Blocks of the Soul','Music and Kabbalah','Hebrew Source of Languages','Bible Codes and Kabbalah','The Mystical Glory of Sabbath'].map((t,i)=>`<a href="https://www.amazon.com/s?k=${encodeURIComponent(t+' Matityahu Glazerson')}" target="_blank" rel="noopener"><img src="img/book${i}.jpg" loading="lazy" alt="">${t}</a>`).join('');
 
 document.querySelectorAll('[data-p]').forEach(e=>e.textContent=SHOP[e.dataset.p].price);
-document.querySelectorAll('[data-buy]').forEach(b=>{const l=SHOP[b.dataset.buy].link;if(l){b.href=l;b.addEventListener('click',()=>fbq('track','InitiateCheckout',{content_name:b.dataset.buy,value:+SHOP[b.dataset.buy].price.slice(1),currency:'USD'}))}else b.onclick=e=>{e.preventDefault();if(!b.nextElementSibling)b.insertAdjacentHTML('afterend','<p class="note" role="status">Checkout isn\'t open yet. Please check back soon.</p>')}});
+document.querySelectorAll('[data-buy]').forEach(b=>{const l=SHOP[b.dataset.buy].link;if(l){b.href=l;b.addEventListener('click',()=>['AddToCart','InitiateCheckout'].forEach(ev=>fbq('track',ev,{content_name:b.dataset.buy,value:+SHOP[b.dataset.buy].price.slice(1),currency:'USD'})))}else b.onclick=e=>{e.preventDefault();if(!b.nextElementSibling)b.insertAdjacentHTML('afterend','<p class="note" role="status">Checkout isn\'t open yet. Please check back soon.</p>')}});
 const seen={};const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id||'hero']=e.isIntersecting);$('stick').classList.toggle('on',!seen.hero&&!seen.buy)});
 io.observe(document.querySelector('.hero'));io.observe($('buy'));
 }
