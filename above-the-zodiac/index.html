@@ -10,6 +10,13 @@
 <link rel="icon" href="img/wheel.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Frank+Ruhl+Libre:wght@500;700&family=Young+Serif&display=swap">
+<!-- Meta pixel "Glazerson". autoConfig is off so button text (people's signs) is never sent. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1441087538098219');
+fbq('init','1441087538098219');
+fbq('track','PageView');
+</script>
 <style>
 :root{color-scheme:light;--red:#a62433;--deep:#7d1623;--ink:#141112;--paper:#fff;--soft:#f3eeee;--mute:#5d5355}
 *{box-sizing:border-box;min-width:0}
@@ -296,6 +303,7 @@ $('f').onsubmit=e=>{
  $('rt').textContent=a===h.i?`You're ${an(A)} both ways`:`You grew up ${an(A)}. By the moon, you're ${an(B)}.`;
  $('why').textContent=date+(a===h.i?` Both calendars agree. So if ${A} never felt right, it may be the stereotype that's wrong, not you. Here's what the book says about it.`:` That month belongs to ${B}. Read this and see if it sounds more like you.`);
  show(h.i);$('sign').scrollIntoView();
+ fbq('trackCustom','SignCheck');
 };
 $('d').onchange=$('m').onchange=$('y').onchange=()=>$('d').setCustomValidity('');
 
@@ -315,7 +323,7 @@ $('list').innerHTML=[
 $('books').innerHTML=['Letters of Fire','Building Blocks of the Soul','Music and Kabbalah','Hebrew Source of Languages','Bible Codes and Kabbalah','The Mystical Glory of Sabbath'].map((t,i)=>`<a href="https://www.amazon.com/s?k=${encodeURIComponent(t+' Matityahu Glazerson')}" target="_blank" rel="noopener"><img src="img/book${i}.jpg" loading="lazy" alt="">${t}</a>`).join('');
 
 document.querySelectorAll('[data-p]').forEach(e=>e.textContent=SHOP[e.dataset.p].price);
-document.querySelectorAll('[data-buy]').forEach(b=>{const l=SHOP[b.dataset.buy].link;if(l)b.href=l;else b.onclick=e=>{e.preventDefault();if(!b.nextElementSibling)b.insertAdjacentHTML('afterend','<p class="note" role="status">Checkout isn\'t open yet. Please check back soon.</p>')}});
+document.querySelectorAll('[data-buy]').forEach(b=>{const l=SHOP[b.dataset.buy].link;if(l){b.href=l;b.addEventListener('click',()=>fbq('track','InitiateCheckout',{content_name:b.dataset.buy,value:+SHOP[b.dataset.buy].price.slice(1),currency:'USD'}))}else b.onclick=e=>{e.preventDefault();if(!b.nextElementSibling)b.insertAdjacentHTML('afterend','<p class="note" role="status">Checkout isn\'t open yet. Please check back soon.</p>')}});
 const seen={};const io=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id||'hero']=e.isIntersecting);$('stick').classList.toggle('on',!seen.hero&&!seen.buy)});
 io.observe(document.querySelector('.hero'));io.observe($('buy'));
 }
