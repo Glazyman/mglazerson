@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thank you | Above the Zodiac</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../img/wheel.webp">
+<!-- Stripe sends buyers here after they pay: ?book=pdf|hardcover&order=cs_live_... -->
+<script>
+const q=new URLSearchParams(location.search),book=q.get('book'),order=q.get('order')||'';
+history.replaceState(null,'',location.pathname); // keep the order number out of what Meta sees
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1441087538098219');
+fbq('init','1441087538098219');
+fbq('track','PageView');
+const value={pdf:17,hardcover:39}[book]; // keep in step with SHOP prices on the book page
+let seen=false;try{seen=localStorage.getItem('order')===order}catch{}
+if(value&&/^cs_live_\w{20,}$/.test(order)&&!seen){ // count each order once
+ fbq('track','Purchase',{content_name:book,value,currency:'USD'},{eventID:order});
+ try{localStorage.setItem('order',order)}catch{}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Young+Serif&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:#a62433;color:#fff;font:21px/1.5 "Alegreya Sans",Verdana,sans-serif;display:grid;place-items:center;padding:48px 22px}
+main{max-width:620px}
+img{display:block;width:130px;height:auto;margin-bottom:28px;border-radius:3px}
+h1{font:400 clamp(36px,6vw,58px)/1.08 "Young Serif",Georgia,serif;margin:0 0 20px;text-wrap:balance}
+p{margin:0 0 1em}
+.act{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:30px}
+a{color:#fff;font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:54px;padding:12px 26px;border-radius:3px;background:#fff;color:#141112;text-decoration:none}
+.btn:hover{background:#f4d9dc}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+ <img src="../img/cover.jpg" alt="Above the Zodiac book cover">
+ <h1>Thank you for getting the book</h1>
+ <p id="msg">Your confirmation is on its way to your email.</p>
+ <p>While you wait, Rabbi Glazerson has a free talk on every one of the twelve signs.</p>
+ <div class="act"><a class="btn" href="https://www.youtube.com/@MatityahuGlazerson/videos" target="_blank" rel="noopener">Watch his talks</a><a href="../">Check another birthday</a></div>
+</main>
+<script>
+if(book==='pdf')document.getElementById('msg').textContent="Your PDF is on its way to the email you used at checkout. It should be there in a few minutes. If you don't see it, check your spam folder.";
+if(book==='hardcover')document.getElementById('msg').textContent="We have your order and your shipping address. A confirmation is on its way to your email.";
+</script>
+</body>
+</html>
